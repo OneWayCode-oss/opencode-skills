@@ -1,0 +1,8 @@
+# Local-only / heavy artifacts (not published)
+/bin/
+/config/
+/docs/
+skills/docx/node_modules/
+__pycache__/
+*.pyc
+.DS_Store
