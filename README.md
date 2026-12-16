@@ -15,14 +15,20 @@
 │   │   ├── node_modules/              npm-пакет docx (v9)
 │   │   ├── package.json / package-lock.json
 │   │   └── LICENSE.txt                лицензия Apache 2.0 (исходный скилл Anthropic)
+│   ├── computer-use/                  скилл computer use в стиле Hermes (через cua-driver MCP)
+│   │   └── SKILL.md                   захват окна/экрана, element_token, клики/ввод, проверка, безопасность
 │   ├── grill-me/                      скилл допроса перед работой
 │   │   └── SKILL.md                   уточняет требования и данные раундами, пока не останется допущений
-│   └── presentations/                 скилл простых редактируемых презентаций .pptx
-│       └── SKILL.md                   уточнение запроса, python-pptx, картинки, пресеты, валидация
+│   ├── presentations/                 скилл простых редактируемых презентаций .pptx
+│   │   └── SKILL.md                   уточнение запроса, python-pptx, картинки, пресеты, валидация
+│   └── vmware/                        скилл работы с VMware Workstation 26 на этом хосте
+│       └── SKILL.md                   vmrun/vmcli, MCP vmware, скриншоты гостя, управление GUI через vm-gui
 ├── bin/
-│   └── pandoc                         статический pandoc 3.14
+│   ├── pandoc                         статический pandoc 3.14
+│   └── vm-gui                         XTest-автоматизация мыши/клавиатуры для окна VMware (python-xlib)
 ├── config/
-│   └── playwright-mcp.json            фрагмент конфигурации MCP-сервера Playwright (браузер)
+│   ├── playwright-mcp.json            фрагмент конфигурации MCP-сервера Playwright (браузер)
+│   └── vmware-mcp.json                фрагмент конфигурации MCP-сервера VMware (vmcli)
 └── docs/
     ├── Практическое занятие 10 (выполнено).docx
     └── Пр3_МДК0102.docx
@@ -37,6 +43,8 @@
 - **Браузер (Playwright MCP)** настроен в том же `opencode.jsonc` в разделе `mcp.servers.playwright`. Использует установленный Google Chrome. Проверить статус: `opencode mcp list`.
   Копия фрагмента конфигурации лежит в `config/playwright-mcp.json`.
 - **pandoc** лежит в `bin/pandoc`, а для удобства на него сделана ссылка `~/.local/bin/pandoc` (эта папка уже есть в `PATH`), поэтому команда `pandoc` работает как раньше.
+- **VMware Workstation** настроен в `opencode.jsonc` как MCP-сервер `vmware` (`community-vmware-desktop-hypervisor-mcp`, установлен через pipx, `VMCLI_SEARCH_PATHS=/home/oneway/vmware`). Проверить: `opencode mcp list`. Для GUI-ввода в окно VMware используется `bin/vm-gui` (python-xlib XTest, `DISPLAY=:1`). Скилл `vmware` описывает инвентарь ВМ (`~/vmware`: AstraSE, RHEL 9, Windows 11 x64), скриншоты через `vmrun captureScreen`/`vmcli MKS captureScreenshot` и гостевые команды. Пароль шифрования ВМ Windows 11 и учётные данные гостей не хранятся в файлах — запрашиваются у пользователя при необходимости.
+- **Computer Use (cua-driver)** настроен в `opencode.jsonc` как MCP-сервер `cua-driver`: `/home/oneway/.local/bin/cua-driver mcp` с `CUA_DRIVER_RS_ENABLE_WAYLAND=1` (на KDE Wayland без этой переменной видны только X11-окна). Бинарник `cua-driver 0.76.3` установлен в `~/.cua-driver` (симлинк `~/.local/bin/cua-driver`), включён `cua-driver kwin-capture on`. Проверить: `opencode mcp list` (должен быть `cua-driver connected`) и `cua-driver doctor`. Скилл `computer-use` — русскоязычная адаптация Hermes-подхода под OpenCode; официальный пакет cua-driver подключён в `~/.config/opencode/skills/cua-driver`. На этом хосте для нативных Wayland-окон без KWin helper'а используется `bring_to_front` + desktop-scope ввод (`delivery_mode:"foreground"`); для веб-страниц — Playwright MCP.
 
 ## Использование скилла docx
 
